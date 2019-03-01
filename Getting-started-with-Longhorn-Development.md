@@ -44,16 +44,22 @@ Cautions: Since the local repo and the remote repo are different local from git 
   Host Port: 1111, Guest Port: 22, leave the host IP and guest IP blank.
 
   After completing your virtual machine configuration, you can connect from your Mac cmd shell using the following cmd:
+
   `ssh -p 1111 _your_local_server_username_@localhost`
 
 5. Install Virtual Box Guest Additions
+
   `sudo apt-get update`
+
   `sudo apt upgrade`
+
   `sudo apt-get install virtualbox-guest-dkms`
+
 
 6. Enable auto mount:
   In your local server
     Add the following line in `/etc/fstab`
+
     `shared_folder_name mount_point vboxsf uid=_your_uid_,_gid=your_gid_ 0 0`
 
 7. Config SSH
@@ -61,9 +67,13 @@ Cautions: Since the local repo and the remote repo are different local from git 
     `sudo apt-get install openssh-server`
     Save public key of the client in `~/.ssh/authorized_keys`
     Config SSH in `/etc/ssh/sshd_config`:
+
       `RSAAuthentication yes`
+
       `PubkeyAuthentication yes`
+
       `PasswordAuthentication no`
+
       `/etc/init.d/ssh restart`
 
 
@@ -72,7 +82,9 @@ Install the latest version of go
   `sudo snap install --classic go`
 
 You should add the gopath bin directory to your path. Add the following to your `.profile` or `.bashrc` or other shell file
+
   `export GOPATH=$HOME/go`
+
   `export PATH=$PATH:$GOPATH/bin`
 
 
@@ -86,12 +98,17 @@ You should add the gopath bin directory to your path. Add the following to your 
 
 # Install pip for 2.7 and then python 2.7 itself
   `sudo apt install python-pip`
+
   `sudo apt install python2.7`
 
 
 # Install docker
+
   `curl -L https://releases.rancher.com/install-docker/18.09.sh | sh`
+
   You can choose other version here:
+
   [install-docker support by rancher](https://github.com/rancher/install-docker)
+
 
   
