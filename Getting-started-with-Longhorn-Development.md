@@ -32,9 +32,9 @@ Cautions: Since the local repo and the remote repo are different local from git 
 2. Click Settings -> Shared Folders, create a shared folder. Do not check Auto-mount.
 
 3. Enable creating Symbol links:
-  Add the following line in `/Users/shuo_wu/_your_mac_os_username_/VirtualBox/VirtualBox.xml`
+  Add the following line in `/Users/your_mac_os_username/VirtualBox/VirtualBox.xml`
 
-    `<ExtraDataItem name="VBoxInternal2/SharedFoldersEnableSymlinksCreate//Users/_your_mac_os_username_/go" value="1"/>`
+    `<ExtraDataItem name="VBoxInternal2/SharedFoldersEnableSymlinksCreate//Users/your_mac_os_username/go" value="1"/>`
 
   Please close Virtual Box before editing.
 
@@ -79,6 +79,15 @@ Cautions: Since the local repo and the remote repo are different local from git 
       `/etc/init.d/ssh restart`
 
 
+# Install docker
+
+  `curl -L https://releases.rancher.com/install-docker/18.09.sh | sh`
+
+  You can choose other version here:
+
+  [install-docker supported by rancher](https://github.com/rancher/install-docker)
+
+
 # Install Go
 Install the latest version of go
 
@@ -108,13 +117,10 @@ You should add the gopath bin directory to your path. Add the following to your 
   `sudo apt install python2.7`
 
 
-# Install docker
+# Install trash
+  Trash is a dependency management tool written by Rancher for use with rancher. You'll only need this to update your dependencies. See more info here:
+  [Trash - Go ./vendor manager](https://github.com/rancher/trash)
 
-  `curl -L https://releases.rancher.com/install-docker/18.09.sh | sh`
-
-  You can choose other version here:
-
-  [install-docker supported by rancher](https://github.com/rancher/install-docker)
-
-
+  `go get -u github.com/rancher/trash`
   
+
