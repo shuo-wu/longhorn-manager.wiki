@@ -32,13 +32,17 @@ Cautions: Since the local repo and the remote repo are different local from git 
 2. Click Settings -> Shared Folders, create a shared folder. Do not check Auto-mount.
 
 3. Enable creating Symbol links:
-  Add the following line in /Users/shuo_wu/_your_mac_os_username_/VirtualBox/VirtualBox.xml
+  Add the following line in `/Users/shuo_wu/_your_mac_os_username_/VirtualBox/VirtualBox.xml`
+
     `<ExtraDataItem name="VBoxInternal2/SharedFoldersEnableSymlinksCreate//Users/_your_mac_os_username_/go" value="1"/>`
+
   Please close Virtual Box before editing.
 
 4. Network configuration for SSH access
   Click Settings -> Network -> Adapter 1(by default have attached to as NAT) -> Advanced -> Port Forwarding -> Add a new entry (click on + to add) with the following settings:
+
   Host Port: 1111, Guest Port: 22, leave the host IP and guest IP blank.
+
   After completing your virtual machine configuration, you can connect from your Mac cmd shell using the following cmd:
   `ssh -p 1111 _your_local_server_username_@localhost`
 
