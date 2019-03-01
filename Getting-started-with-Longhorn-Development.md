@@ -39,7 +39,7 @@ Cautions: Since the local repo and the remote repo are different local from git 
   Please close Virtual Box before editing.
 
 4. Network configuration for SSH access
-  Click Settings -> Network -> Adapter 1(by default have attached to as NAT) -> Advanced -> Port Forwarding -> Add a new entry (click on + to add) with the following settings:
+  Click Settings -> Network -> Adapter 1(by default have attached to as NAT) -> Advanced -> Port Forwarding -> "+" button:
 
   Host Port: 1111, Guest Port: 22, leave the host IP and guest IP blank.
 
@@ -64,7 +64,9 @@ Cautions: Since the local repo and the remote repo are different local from git 
 
 7. Config SSH
   In your local server
+
     `sudo apt-get install openssh-server`
+
     Save public key of the client in `~/.ssh/authorized_keys`
     Config SSH in `/etc/ssh/sshd_config`:
 
@@ -79,6 +81,7 @@ Cautions: Since the local repo and the remote repo are different local from git 
 
 # Install Go
 Install the latest version of go
+
   `sudo snap install --classic go`
 
 You should add the gopath bin directory to your path. Add the following to your `.profile` or `.bashrc` or other shell file
@@ -89,14 +92,17 @@ You should add the gopath bin directory to your path. Add the following to your 
 
 
 # Install open-iscsi package
+
   `sudo apt install -y open-iscsi`
 
 
 # Install jq package
+
   `sudo apt-get install jq`
 
 
 # Install pip for 2.7 and then python 2.7 itself
+
   `sudo apt install python-pip`
 
   `sudo apt install python2.7`
@@ -108,7 +114,7 @@ You should add the gopath bin directory to your path. Add the following to your 
 
   You can choose other version here:
 
-  [install-docker support by rancher](https://github.com/rancher/install-docker)
+  [install-docker supported by rancher](https://github.com/rancher/install-docker)
 
 
   
