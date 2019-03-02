@@ -87,6 +87,10 @@ Cautions: Since the local repo and the remote repo are different local from git 
 
   [install-docker supported by rancher](https://github.com/rancher/install-docker)
 
+  Then add user in 'docker' group:
+
+  `sudo usermod -aG docker $USER`
+
 
 # Install Go
 Install the latest version of go
