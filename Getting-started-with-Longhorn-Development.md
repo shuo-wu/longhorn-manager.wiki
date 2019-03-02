@@ -91,7 +91,11 @@ Cautions: Since the local repo and the remote repo are different local from git 
 # Install Go
 Install the latest version of go
 
-  `sudo snap install --classic go`
+  `sudo add-apt-repository ppa:longsleep/golang-backports`
+
+  `sudo apt-get update`
+
+  `sudo apt-get install golang-go`
 
 You should add the gopath bin directory to your path. Add the following to your `.profile` or `.bashrc` or other shell file
 
