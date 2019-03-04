@@ -2,8 +2,8 @@
 This page will go over setting up your environment for development work on the current version of longhorn. Since longhorn involves in system programming, it should be tested in Linux environment. If you want to use IDE such as GoLand in your MacOS, you may need to set up a linux server.
 
 
-# Using GoLand + remote server
-In GoLand
+# Config GoLand + remote server
+## Sync your code with remote server
 1. Click Tools -> Deployment ->  Configuration -> “+” button
 
 2. Choose SFTP
@@ -23,60 +23,19 @@ In GoLand
 6. Click Tools -> Deployment -> Options
     Upload changed files automatically to the default server: choose Always or On explicit save action
 
-Cautions: Since the local repo and the remote repo are different local from git perspective, please keep git commit operations in the same side
+Warning: Since the local repo and the remote repo are different local repos from git perspective, please keep git commit operations in the same side.
+
+## Run go fmt on explict save
+  Click GoLand -> Preference -> Tools -> File Wathcers -> "+" button -> choose "go fmt"
 
 
-# Using Virtual Box
-1. Set up your local Linux System. Here Ubuntu 16.04 is set up as example.
+# Trash
+  Trash is a dependency management tool written by Rancher for use with rancher. You'll only need this to update your dependencies. See more info here:
+  [Trash - Go ./vendor manager](https://github.com/rancher/trash)
 
-2. Click Settings -> Shared Folders, create a shared folder. Do not check Auto-mount.
+  `go get -u github.com/rancher/trash`
 
-3. Enable creating Symbol links:
-  Add the following line in `/Users/your_mac_os_username/VirtualBox/VirtualBox.xml`
-
-    `<ExtraDataItem name="VBoxInternal2/SharedFoldersEnableSymlinksCreate//Users/your_mac_os_username/go" value="1"/>`
-
-  Please close Virtual Box before editing.
-
-4. Network configuration for SSH access
-  Click Settings -> Network -> Adapter 1(by default have attached to as NAT) -> Advanced -> Port Forwarding -> "+" button:
-
-  Host Port: 1111, Guest Port: 22, leave the host IP and guest IP blank.
-
-  After completing your virtual machine configuration, you can connect from your Mac cmd shell using the following cmd:
-
-  `ssh -p 1111 _your_local_server_username_@localhost`
-
-5. Install Virtual Box Guest Additions
-
-  `sudo apt-get update`
-
-  `sudo apt upgrade`
-
-  `sudo apt-get install virtualbox-guest-dkms`
-
-
-6. Enable auto mount:
-  In your local server
-    Add the following line in `/etc/fstab`
-
-    `shared_folder_name mount_point vboxsf uid=_your_uid_,_gid=your_gid_ 0 0`
-
-7. Config SSH
-  In your local server
-
-    `sudo apt-get install openssh-server`
-
-    Save public key of the client in `~/.ssh/authorized_keys`
-    Config SSH in `/etc/ssh/sshd_config`:
-
-      `RSAAuthentication yes`
-
-      `PubkeyAuthentication yes`
-
-      `PasswordAuthentication no`
-
-      `/etc/init.d/ssh restart`
+  Warning: Please run trash in **case sensitive file system*, otherwise you may encounter "Permission denied" issues. By default, the filesystem of **Mac OS is case insensitive**.
 
 
 # Install docker
@@ -123,12 +82,3 @@ You should add the gopath bin directory to your path. Add the following to your 
   `sudo apt install python-pip`
 
   `sudo apt install python2.7`
-
-
-# Install trash
-  Trash is a dependency management tool written by Rancher for use with rancher. You'll only need this to update your dependencies. See more info here:
-  [Trash - Go ./vendor manager](https://github.com/rancher/trash)
-
-  `go get -u github.com/rancher/trash`
-  
-
