@@ -35,7 +35,7 @@ Warning: Since the local repo and the remote repo are different local repos from
 
   `go get -u github.com/rancher/trash`
 
-  Warning: Please run trash in **case sensitive file system*, otherwise you may encounter "Permission denied" issues. By default, the filesystem of **Mac OS is case insensitive**.
+  Warning: Please run trash in **case sensitive file system**, otherwise you may encounter "Permission denied" issues. By default, the filesystem of **Mac OS is case insensitive**.
 
 
 # Install docker
