@@ -1,29 +1,27 @@
 # Setting up for Longhorn development
-This page will go over setting up your environment for development work on the current version of longhorn. Since longhorn involves in system programming, it should be tested in Linux environment. If you want to use IDE such as GoLand in your MacOS, you may need to set up a linux server.
+This page will go over setting up your environment for development work on the current version of longhorn. Since longhorn involves in system programming, it should be tested in Linux environment. If you want to use IDE GoLand in your MacOS, you may need to set up a remote linux server.
 
 
 # Config GoLand + remote server
 ## Sync your code with remote server
 1. Click Tools -> Deployment ->  Configuration -> “+” button
 
-2. Choose SFTP
+    1. Choose SFTP
 
-3. In Connection 
-    1. Host: IP address of the remote server
-    2. User Name: user name of the remote host
-    3. Authentication: choose Key pair, find your private key path (usually `~/.ssh/id_rsa`)
-    4. Root path: click Autodetect
+    2. In Connection 
+        1. Host: IP address of the remote server
+        2. User Name: user name of the remote host
+        3. Authentication: choose Key pair, find your private key path (usually `~/.ssh/id_rsa`)
+        4. Root path: click Autodetect
 
-4. In Mappings
-    1. Local path: your repo path
-    2. Deployment path: the corresponding repo path on your remote host
+    3. In Mappings
+        1. Local path: your repo path
+        2. Deployment path: the corresponding repo path on your remote host
 
-5. Deployment configuration completed
-
-6. Click Tools -> Deployment -> Options
+2. Click Tools -> Deployment -> Options
     Upload changed files automatically to the default server: choose Always or On explicit save action
 
-Warning: Since the local repo and the remote repo are different local repos from git perspective, please keep git commit operations in the same side.
+Warning: Since the local repo and the remote repo are different local repos from git perspective, please keep git commit operations in the same local repo.
 
 ## Run go fmt on explict save
   Click GoLand -> Preference -> Tools -> File Wathcers -> "+" button -> choose "go fmt"
