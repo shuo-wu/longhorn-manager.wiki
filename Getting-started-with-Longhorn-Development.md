@@ -75,7 +75,7 @@ You should add the gopath bin directory to your path. Add the following to your 
   `sudo apt-get install jq`
 
 
-# Install pip for 2.7 and then python 2.7 itself
+# Install pip and then python 2.7
 
   `sudo apt install python-pip`
 
