@@ -132,7 +132,7 @@ The integration tests are in directory `/integration`. This integration tests wi
 
 If you just want to check specific test case, you can run `dapper` command. 
 
-e.g.`dapper ./scripts/integration-test -- -s -x -k test_cli`
+e.g. `dapper ./scripts/integration-test -- -s -x -k test_cli`
 
 ### backupstore
 The integration tests are in directory `/integration` of repo `longhorn-test`.
