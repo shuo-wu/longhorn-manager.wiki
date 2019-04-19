@@ -91,5 +91,41 @@ For backend, Longhorn is consists of [longhorn-manager](https://github.com/ranch
 ## How to update dependencies (libs in `/vendor`)
 You will see `vendor.conf` in the project root directory. This `.conf` file contains all libs with specific version the project needs. You can type `trash` command to update dependencies.
 
-## How to debug my commit
-Because all things are containerized, you should package your project as docker image and upload them to your DockerHub. 
+## How to deploy modified Longhorn
+### Package your modified project
+Because all things are containerized, you should package your project as docker image by running `make`.
+
+### Upload the image
+Kubernetes always fetches images from DockerHub to create containers. Hence you need to upload your images to DockerHub repo. 
+
+If you haven't get one, please register [here](https://hub.docker.com/) and create private repos for the project. 
+
+Then you need to login on your dev machine.
+
+`docker login --username="" --password=""`
+
+Now you can push your image
+
+`docker push <USER_NAME>/<REPO_NAME>:<VERSION>`
+
+### Deploy/Update your Longhorn
+
+After you get a new docker image for this commit, you also need to update your deployment by modifying corresponding `image` value of those `.yaml` file in `/deploy` dir. You can use `update_image.sh` to update them. Be careful that this script is valid only when the initial `image` value is unchanged and in Linux OS.
+
+Then you can re-create or update your longhorn components with these new yaml files. Done
+
+## Test
+For unit tests,  They will be run when you `make` a new docker image.
+For integration tests, they are consist of [pytest](https://docs.pytest.org/en/latest/). 
+
+### longhorn-manger & longhorn-tests
+There are unit tests in directory `/controller`, `/scheduler` and so on. If you modified these module, you may need to add/modify the unit tests too.
+
+Besides, `longhorn-manger` integration tests are in `longhorn-tests`. After modifying `longhorn-manager`, it's better to check whether adding/modifying integration tests is needed and run this test. 
+You need to manually create new image and deploy them. See `Development`.
+
+### longhorn-engine
+The integration tests are in directory `/integration`. This integration tests will also be run when you `make` new image.
+
+### backupstore
+The integration tests are in directory `/integration` of repo `longhorn-test`.
