@@ -90,7 +90,7 @@ You should add the gopath bin directory to your path. Add the following to your 
 For backend, Longhorn is consists of [longhorn-manager](https://github.com/rancher/longhorn-manager), [longhorn-engine](https://github.com/rancher/longhorn-engine) and [backupstore](https://github.com/rancher/backupstore), along with [longhorn-tests](https://github.com/rancher/longhorn-tests) as integration tests, and [longhorn charts](https://github.com/rancher/charts/tree/master/proposed/longhorn) for rancher deploying Longhorn.
 
 ## How to update dependencies (libs in `/vendor`)
-You will see `vendor.conf` in the project root directory. This `.conf` file contains all libs with specific version the project needs. You can type `trash` command to update dependencies.
+You will see `vendor.conf` in the project root directory. This file contains all libs with specific version the project needs. You can type `trash` command to update dependencies.
 
 ## How to deploy modified Longhorn
 ### Package your modified project
