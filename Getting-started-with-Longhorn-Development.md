@@ -122,7 +122,7 @@ For unit tests,  They will be run when you `make` a new docker image.
 For integration tests, they are consist of [pytest](https://docs.pytest.org/en/latest/). 
 
 ### longhorn-manger & longhorn-tests
-There are unit tests in directory `/controller`, `/scheduler` and so on. If you modified these module, you may need to add/modify the unit tests too.
+`longhorn-manger` unit tests are in directory `/controller`, `/scheduler` and so on. If you modified these module, you may need to add/modify the unit tests too.
 
 Besides, `longhorn-manger` integration tests are in `longhorn-tests`. After modifying `longhorn-manager`, it's better to check whether adding/modifying integration tests is needed and run this test. 
 You need to manually create new image and deploy them. The procedures are similar to `Development`. By the way, you can add pytest flags in `test.yaml`.
@@ -140,3 +140,7 @@ The integration tests are in directory `/integration` of repo `longhorn-test`.
 Before running integration test for `backupstore`, you may need to modify the repo url of `backupstore` in `vendor.conf` and update `/vendor`.
 
 e.g. `github.com/rancher/backupstore 285193fc29528a1ee08272e52800eefd72e782e2 https://github.com/<YOUR_GITHUB_NAME>/backupstore.git`
+
+
+## Charts
+After you modified yaml files in `/deploy`, e.g. added a new flag, you may also need to update the corresponding fields in [longhorn charts](https://github.com/rancher/charts/tree/master/proposed/longhorn).
