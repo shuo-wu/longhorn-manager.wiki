@@ -139,7 +139,8 @@ The integration tests are in directory `/integration` of repo `longhorn-test`.
 
 Before running integration test for `backupstore`, you may need to modify the repo url of `backupstore` in `vendor.conf` and update `/vendor`.
 
-e.g. `github.com/rancher/backupstore 285193fc29528a1ee08272e52800eefd72e782e2 https://github.com/<YOUR_GITHUB_NAME>/backupstore.git`
+e.g. `github.com/rancher/backupstore    285193fc29528a1ee08272e52800eefd72e782e2  
+  https://github.com/<YOUR_GITHUB_NAME>/backupstore.git`
 
 
 ## Charts
