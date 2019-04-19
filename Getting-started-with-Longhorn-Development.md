@@ -130,9 +130,9 @@ You need to manually create new image and deploy them. The procedures are simila
 ### longhorn-engine
 The integration tests are in directory `/integration`. This integration tests will also be run when you `make` new image.
 
-If you just want to check specific test case, you can run 
+If you just want to check specific test case, you can run `dapper` command. 
 
-`dapper ./scripts/integration-test -- -s -x -k test_cli`
+e.g.`dapper ./scripts/integration-test -- -s -x -k test_cli`
 
 ### backupstore
 The integration tests are in directory `/integration` of repo `longhorn-test`.
