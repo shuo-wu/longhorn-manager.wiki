@@ -4,6 +4,9 @@ This page will go over setting up your environment for development work on the c
 
 # Installations
 ## Config GoLand + remote server
+
+If you don't need IDE GoLand, you can skip this part.
+
 ### Sync your code with remote server
 1. Click Tools -> Deployment ->  Configuration -> “+” button
 
