@@ -103,7 +103,7 @@ If you haven't get one, please register [here](https://hub.docker.com/) and crea
 
 Then you need to login on your dev machine.
 
-`docker login --username="" --password=""`
+`docker login --username= --password=`
 
 Now you can push your image
 
