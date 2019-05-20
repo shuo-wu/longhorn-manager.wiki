@@ -34,20 +34,21 @@ curl -L https://releases.rancher.com/install-docker/18.09.sh | sh
 ```
 
 # zsh
-## zsh and oh-my-zsh
+## Install
 ```
 sudo apt install zsh -y
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
 
 ```
 ## zsh plugins
+#### Install following plugins
 ```
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
 git clone https://github.com/zsh-users/zsh-completions ~/.oh-my-zsh/custom/plugins/zsh-completions
 git clone https://github.com/johanhaleby/kubetail.git ~/.oh-my-zsh/custom/plugins/kubetail
 ```
-
+#### Install autojump
 ```
 git clone git://github.com/wting/autojump.git
 cd autojump
@@ -55,7 +56,7 @@ cd autojump
 ```
 Add line `[ -s /home/shuo/.autojump/etc/profile.d/autojump.sh ]] && source /home/shuo/.autojump/etc/profile.d/autojump.sh`
 
-### Activate the plugins in ~/.zshrc:
+#### Activate the plugins in ~/.zshrc:
 Modify line `plugins=( ...... zsh-syntax-highlighting zsh-autosuggestions)`
 
 ## Theme
@@ -92,3 +93,34 @@ You should add the gopath bin directory to your path. Add the following to your 
 export GOPATH=$HOME/go
 export PATH=$PATH:$GOPATH/bin
 ```
+
+# Git
+```
+git config --global -e
+```
+```
+[credential]
+    helper = store
+[user]
+    name = Shuo Wu
+    email = shuo.wu.career@gmail.com
+[alias]
+    br = branch
+    ca = commit -a
+    ci = commit
+    co = checkout
+    st = status
+    oln = log --pretty=oneline --since='2 days ago' --color --graph --abbrev-commit
+    olg = log -p -1 --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%ci) %C(bold blue) <%an>%Creset' --abbrev-commit
+    lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%ci) %C(bold blue) <%an>%Creset' --abbrev-commit
+    amend = !git log -n 1 --pretty=tformat:%s%n%n%b | git commit -F - --amend
+    zip = !git archive --format zip master --output
+    zipHead = !git archive --format=zip HEAD --output
+    rmd = !git ls-files -d  -z | xargs -0 git rm
+    df = diff
+    lb = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n''         %C(white)%s%C(reset) %C(dim white)- %an%C(reset)' --all
+```
+
+`vim .git-credentials`, then add one line `https:{<username>}:{<password>}@github.com`
+
+Add key in github
