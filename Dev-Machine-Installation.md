@@ -34,19 +34,24 @@ curl -L https://releases.rancher.com/install-docker/18.09.sh | sh
 ```
 
 # zsh
+## zsh and oh-my-zsh
 ```
 sudo apt install zsh -y
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
 
+```
+## zsh plugins
+```
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
 git clone https://github.com/zsh-users/zsh-completions ~/.oh-my-zsh/custom/plugins/zsh-completions
 git clone https://github.com/johanhaleby/kubetail.git ~/.oh-my-zsh/custom/plugins/kubetail
 ```
 
-## Activate the plugins in ~/.zshrc:
+### Activate the plugins in ~/.zshrc:
 Modify line `plugins=( ...... zsh-syntax-highlighting zsh-autosuggestions)`
 
-# Theme
+## Theme
 ```
 cd ~/.oh-my-zsh/custom/themes
 wget https://raw.githubusercontent.com/TimothyYe/mydotfiles/master/lambda-mod.zsh-theme
