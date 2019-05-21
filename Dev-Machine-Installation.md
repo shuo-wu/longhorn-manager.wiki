@@ -1,10 +1,10 @@
-# Config SSH
+# Config VM Fusion SSH
 Window - Virtual Machine Library - right click your machine - connect to SSH - set username and password, then remember the IP address - Save public key of your client into ~/.ssh/authorized_keys
 ```
 ssh <username>@<IP>
 ```
 
-# Run VM in background
+# Run VM Fusion in background
 VM Fusion - Preference - General - confirm before closing
 Then try to close you VM - Run in background
 
@@ -33,6 +33,12 @@ Comment or remove lines that include cdrom in file `/etc/apt/sources.list`
 curl -L https://releases.rancher.com/install-docker/18.09.sh | sh
 ```
 
+# Install python
+```
+sudo apt install python-pip
+sudo apt install python2.7
+```
+
 # zsh
 ## Install
 ```
@@ -53,23 +59,25 @@ git clone https://github.com/johanhaleby/kubetail.git ~/.oh-my-zsh/custom/plugin
 git clone git://github.com/wting/autojump.git
 cd autojump
 ./install.py or ./uninstall.py
+
 ```
-Add line `[ -s /home/shuo/.autojump/etc/profile.d/autojump.sh ]] && source /home/shuo/.autojump/etc/profile.d/autojump.sh`
+Add line `[ -s /home/shuo/.autojump/etc/profile.d/autojump.sh ]] && source /home/shuo/.autojump/etc/profile.d/autojump.sh` above line `plugins=(git)` in `~/.zshrc`
 
 #### Activate the plugins in ~/.zshrc:
-Modify line `plugins=( ...... zsh-syntax-highlighting zsh-autosuggestions)`
+Modify line `plugins=(git)` to `plugins=(git zsh-syntax-highlighting zsh-autosuggestions zsh-completions kubetail)` in `~/.zshrc`
 
 ## Theme
 ```
 cd ~/.oh-my-zsh/custom/themes
 wget https://raw.githubusercontent.com/TimothyYe/mydotfiles/master/lambda-mod.zsh-theme
 ```
-Modify line `ZSH_THEME="lambda-mod"`
+Modify line `ZSH_THEME=` to `ZSH_THEME="lambda-mod"` in `~/.zshrc`
 
 ## Import `.profile`
-Add line `[[ -e ~/.profile ]] && emulate sh -c 'source ~/.profile'`
+Add line `[[ -e ~/.profile ]] && emulate sh -c 'source ~/.profile'` above line `plugins=(git ` in `~/.zshrc`
 
 ## Alias
+Add following lines at the end of `~/.zshrc`:
 ```
 alias zshconfig="mate ~/.zshrc"
 alias ohmyzsh="mate ~/.oh-my-zsh"
@@ -98,12 +106,13 @@ export PATH=$PATH:$GOPATH/bin
 ```
 git config --global -e
 ```
+Then Add following lines into the config files
 ```
 [credential]
     helper = store
 [user]
-    name = Shuo Wu
-    email = shuo.wu.career@gmail.com
+    name = <Your Name>
+    email = <Your Email>
 [alias]
     br = branch
     ca = commit -a
@@ -121,6 +130,6 @@ git config --global -e
     lb = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n''         %C(white)%s%C(reset) %C(dim white)- %an%C(reset)' --all
 ```
 
-`vim .git-credentials`, then add one line `https:{<username>}:{<password>}@github.com`
+Created file `~/.git-credentials`, then add one line `https:{<username>}:{<password>}@github.com`
 
-Add key in github
+Add key in your github Settings.
