@@ -142,3 +142,19 @@ Then Add following lines into the config files
 Created file `~/.git-credentials`, then add one line `https:{<username>}:{<password>}@github.com`
 
 Add key in your github Settings.
+
+# GRPC
+```
+go get -u -v google.golang.org/grpc
+
+mkdir protoc-3.7.1
+cd protoc-3.7.1
+wget https://github.com/protocolbuffers/protobuf/releases/download/v3.7.1/protoc-3.7.1-linux-x86_64.zip
+unzip protoc*.zip
+sudo mv bin/protoc /usr/local/bin/
+cd ..
+rm -rf protoc-3.7.1
+
+go get -u github.com/golang/protobuf/protoc-gen-go
+
+```
