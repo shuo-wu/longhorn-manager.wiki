@@ -1,5 +1,7 @@
 # Config VM Fusion SSH
-Window - Virtual Machine Library - right click your machine - connect to SSH - set username and password, then remember the IP address - Save public key of your client into ~/.ssh/authorized_keys
+Window - Virtual Machine Library - right click your machine - connect to SSH - set username and password, then remember the IP address - Save public key of your client into `~/.ssh/authorized_keys` of your VM.
+
+Now you can connect your VM via this command:
 ```
 ssh <username>@<IP>
 ```
