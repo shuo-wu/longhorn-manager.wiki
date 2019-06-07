@@ -27,12 +27,18 @@ vim ~/.vimrc
 Add one line `set clipboard=unnamed`
 
 # Install docker
+1. Update source list
 ```
 sudo chmod 666 /etc/apt/sources.list
 ```
 Comment or remove lines that include cdrom in file `/etc/apt/sources.list`
+2. Install
 ```
 curl -L https://releases.rancher.com/install-docker/18.09.sh | sh
+```
+3. Login
+```
+docker login --username=<your_username> --password=<your_password>
 ```
 
 # Install python
