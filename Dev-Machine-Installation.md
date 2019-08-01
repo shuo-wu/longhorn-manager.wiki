@@ -38,9 +38,21 @@ Comment or remove lines that include cdrom in file `/etc/apt/sources.list`
 ```
 curl -L https://releases.rancher.com/install-docker/18.09.sh | sh
 ```
-3. Login
+
+3. Add your user to the "docker" group then reboot
 ```
-docker login --username=<your_username> --password=<your_password>
+sudo usermod -aG docker <your_vm_username>
+sudo reboot
+```
+
+4. Login
+```
+docker login --username=<your_docker_username> --password=<your_password>
+```
+
+Take a try with following cmd:
+```
+docker ps
 ```
 
 ## Uninstall and cleanup
