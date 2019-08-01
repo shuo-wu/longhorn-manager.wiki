@@ -26,7 +26,8 @@ vim ~/.vimrc
 ```
 Add one line `set clipboard=unnamed`
 
-# Install docker
+# Docker
+## Install and setup
 1. Update source list
 ```
 sudo chmod 666 /etc/apt/sources.list
@@ -40,6 +41,26 @@ curl -L https://releases.rancher.com/install-docker/18.09.sh | sh
 3. Login
 ```
 docker login --username=<your_username> --password=<your_password>
+```
+
+## Uninstall and cleanup
+Step 1
+```
+dpkg -l | grep -i docker
+```
+To identify what installed package you have:
+
+Step 2
+```
+sudo apt-get purge -y docker-engine docker docker.io docker-ce  
+sudo apt-get autoremove -y --purge docker-engine docker docker.io docker-ce  
+```
+The above commands will not remove images, containers, volumes, or user created configuration files on your host. If you wish to delete all images, containers, and volumes run the following commands:
+```
+sudo rm -rf /var/lib/docker
+sudo rm /etc/apparmor.d/docker
+sudo groupdel docker
+sudo rm -rf /var/run/docker.sock
 ```
 
 # Install python
