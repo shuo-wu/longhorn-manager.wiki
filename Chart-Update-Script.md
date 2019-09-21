@@ -4,7 +4,7 @@
 set -e
 
 echo "bash update_version.sh <required new version> <optional old version>"
-echo "<required new version> is used to update image"
+echo "<required new version> is used to update image tag in longhorn repo"
 echo "<optional old version> is used to update charts repo"
 
 if [[ $# -le 0 ]]
