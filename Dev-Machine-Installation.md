@@ -105,24 +105,14 @@ git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-m
 git clone https://github.com/zsh-users/zsh-completions ~/.oh-my-zsh/custom/plugins/zsh-completions
 git clone https://github.com/johanhaleby/kubetail.git ~/.oh-my-zsh/custom/plugins/kubetail
 ```
-#### Install autojump
-```
-git clone git://github.com/wting/autojump.git
-cd autojump
-./install.py or ./uninstall.py
-
-```
-Add line `[ -s /home/shuo/.autojump/etc/profile.d/autojump.sh ]] && source /home/shuo/.autojump/etc/profile.d/autojump.sh` above line `plugins=(git)` in `~/.zshrc`
-
-#### Activate the plugins in ~/.zshrc:
-Modify line `plugins=(git)` to `plugins=(git zsh-syntax-highlighting zsh-autosuggestions zsh-completions kubetail)` in `~/.zshrc`
+#### Install z.lua
+1. Install lua `sudo apt install lua5.2`
+2. Add `eval "$(lua /path/to/z.lua --init zsh enhanced once echo)"` to ~/.zshrc:
 
 ## Theme
 ```
-cd ~/.oh-my-zsh/custom/themes
-wget https://raw.githubusercontent.com/TimothyYe/mydotfiles/master/lambda-mod.zsh-theme
+curl -sSL git.io/jovial | sudo bash -s $USER
 ```
-Modify line `ZSH_THEME=` to `ZSH_THEME="lambda-mod"` in `~/.zshrc`
 
 ## Import `.profile`
 Add line `[[ -e ~/.profile ]] && emulate sh -c 'source ~/.profile'` above line `plugins=(git ` in `~/.zshrc`
