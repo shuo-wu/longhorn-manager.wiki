@@ -104,11 +104,8 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
 git clone https://github.com/zsh-users/zsh-completions ~/.oh-my-zsh/custom/plugins/zsh-completions
 git clone https://github.com/johanhaleby/kubetail.git ~/.oh-my-zsh/custom/plugins/kubetail
+git clone https://github.com/skywind3000/z.lua.git ~/.oh-my-zsh/custom/plugins/z.lua
 ```
-#### Install z.lua
-1. Install lua `sudo apt install lua5.2`
-2. Add `eval "$(lua /path/to/z.lua --init zsh enhanced once echo)"` to ~/.zshrc:
-
 ## Theme
 ```
 curl -sSL git.io/jovial | sudo bash -s $USER
