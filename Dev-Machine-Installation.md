@@ -188,4 +188,5 @@ rm -rf protoc-3.7.1
 
 go get -u github.com/golang/protobuf/protoc-gen-go
 
+pip install grpcio-tools
 ```
