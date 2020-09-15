@@ -17,7 +17,7 @@ sudo apt-get install software-properties-common
 ```
 sudo add-apt-repository ppa:jonathonf/vim
 sudo apt update
-sudo apt install vim
+sudo apt install vim -y
 ```
 ## Set vim clipboard
 ```
@@ -77,8 +77,8 @@ sudo rm -rf /var/run/docker.sock
 
 # Install python
 ```
-sudo apt install python-pip
-sudo apt install python2.7
+sudo apt install python-pip -y
+sudo apt install python3.7 -y
 ```
 
 # Install kubectl
@@ -100,16 +100,22 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/mas
 ## zsh plugins
 #### Install following plugins
 ```
+sudo apt install lua5.3
+
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
 git clone https://github.com/zsh-users/zsh-completions ~/.oh-my-zsh/custom/plugins/zsh-completions
 git clone https://github.com/johanhaleby/kubetail.git ~/.oh-my-zsh/custom/plugins/kubetail
 git clone https://github.com/skywind3000/z.lua.git ~/.oh-my-zsh/custom/plugins/z.lua
 ```
-## Theme
+## Theme (Recommendation)
+Use `ys`
+
+Or
 ```
-curl -sSL git.io/jovial | sudo bash -s $USER
+curl -sSL git.io/jovial | sudo bash -s $USER~~
 ```
+
 
 ## Import `.profile`
 Add line `[[ -e ~/.profile ]] && emulate sh -c 'source ~/.profile'` above line `plugins=(git ` in `~/.zshrc`
@@ -189,4 +195,9 @@ rm -rf protoc-3.9.0
 go get -u github.com/golang/protobuf/protoc-gen-go
 
 pip install grpcio-tools
+```
+
+# Go client generator
+```
+go get -u k8s.io/code-generator/...@kubernetes-1.14.8
 ```
