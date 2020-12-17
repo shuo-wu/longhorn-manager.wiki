@@ -6,6 +6,14 @@ Now you can connect your VM via this command:
 ssh <username>@<IP>
 ```
 
+# Add user
+```
+adduser <user name>
+
+usermod -aG sudo <user name>
+su - <user name>
+```
+
 # Run VM Fusion in background
 VM Fusion - Preference - General - confirm before closing
 Then try to close you VM - Run in background
@@ -28,24 +36,10 @@ Add one line `set clipboard=unnamed`
 
 # Docker
 ## Install and setup
-1. Update source list
-```
-sudo chmod 666 /etc/apt/sources.list
-```
-Comment or remove lines that include cdrom in file `/etc/apt/sources.list`
+1. Install
+https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository
 
-2. Install
-```
-curl -L https://releases.rancher.com/install-docker/18.09.sh | sh
-```
-
-3. Add your user to the "docker" group then reboot
-```
-sudo usermod -aG docker <your_vm_username>
-sudo reboot
-```
-
-4. Login
+2. Login
 ```
 docker login --username=<your_docker_username> --password=<your_password>
 ```
