@@ -39,7 +39,13 @@ Add one line `set clipboard=unnamed`
 1. Install
 https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository
 
-2. Login
+2. Add your user to the "docker" group then reboot	
+```	
+sudo usermod -aG docker <your_vm_username>	
+sudo reboot	
+```
+
+3. Login
 ```
 docker login --username=<your_docker_username> --password=<your_password>
 ```
