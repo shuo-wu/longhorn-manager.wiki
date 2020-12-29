@@ -199,10 +199,10 @@ pip install grpcio-tools
 
 # Go client generator
 ```
-go get -u k8s.io/code-generator/...@kubernetes-v.0.16.16-rc.0
+go get -u k8s.io/code-generator/...@kubernetes-v.0.16.15
 mkdir -p ~/go/src/k8s.io/
 cd ~/go/src/k8s.io/
 git clone https://github.com/kubernetes/code-generator.git
 cd code-generator
-git checkout v.0.16.16-rc.0
+git checkout v.0.16.15
 ```
