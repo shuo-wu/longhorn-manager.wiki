@@ -77,7 +77,7 @@ sudo rm -rf /var/run/docker.sock
 
 # Install python
 ```
-sudo apt install python-pip -y
+sudo apt install python3-pip -y
 sudo apt install python3.7 -y
 ```
 
@@ -194,7 +194,11 @@ rm -rf protoc-3.9.0
 
 go get -u github.com/golang/protobuf/protoc-gen-go
 
-pip install grpcio-tools
+pip3 install grpcio-tools
+
+wget --no-check-certificate -c https://github.com/bufbuild/buf/releases/download/v0.35.1/buf-Linux-x86_64 -O buf
+chmod +x buf
+sudo mv buf /usr/local/bin/
 ```
 
 # Go client generator
