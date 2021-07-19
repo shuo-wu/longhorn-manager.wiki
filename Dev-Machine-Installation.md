@@ -116,6 +116,12 @@ git clone https://github.com/zsh-users/zsh-completions ~/.oh-my-zsh/custom/plugi
 git clone https://github.com/johanhaleby/kubetail.git ~/.oh-my-zsh/custom/plugins/kubetail
 git clone https://github.com/skywind3000/z.lua.git ~/.oh-my-zsh/custom/plugins/z.lua
 ```
+
+Then modify line `plugins=(git)` in ~/.zshrc to:
+```
+plugins=(git bgnotify urltools zsh-autosuggestions zsh-completions zsh-syntax-highlighting z.lua)
+```
+
 ## Theme (Recommendation)
 Use `ys`
 
@@ -124,12 +130,21 @@ Or
 curl -sSL git.io/jovial | sudo bash -s $USER~~
 ```
 
+## ENV
+```
+export GOPATH=$HOME/go
+export PATH=$PATH:$GOPATH/bin
+export LONGHORNTEST=$GOPATH/src/github.com/longhorn/longhorn-tests/manager/integration/tests:$GOPATH/src/github.com/longhorn/longhorn-engine/integration
+export PYTHONPATH=$LONGHORNTEST:$PYTHONPATH
+
+export REPO=shuowu
+```
 
 ## Import `.profile`
-Add line `[[ -e ~/.profile ]] && emulate sh -c 'source ~/.profile'` above line `plugins=(git ` in `~/.zshrc`
+Add line `[[ -e ~/.profile ]] && emulate sh -c 'source ~/.profile'` in `~/.zshrc`
 
 ## Alias
-Add following lines at the end of `~/.zshrc`:
+Add the following lines at the end of `~/.zshrc`:
 ```
 alias zshconfig="mate ~/.zshrc"
 alias ohmyzsh="mate ~/.oh-my-zsh"
@@ -158,7 +173,7 @@ export PATH=$PATH:$GOPATH/bin
 ```
 git config --global -e
 ```
-Add following lines into the config files
+Add the following lines into the config files
 ```
 [credential]
     helper = store
