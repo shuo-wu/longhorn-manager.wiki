@@ -223,10 +223,6 @@ g clone https://github.com/longhorn/longhorn-tests.git ~/go/src/github.com/longh
 cd ~/go/src/github.com/longhorn/longhorn-tests
 g remote add shuo-wu git@github.com:shuo-wu/longhorn-tests.git
 
-g clone https://github.com/longhorn/longhorn-instance-manager.git ~/go/src/github.com/longhorn/longhorn-instance-manager
-cd ~/go/src/github.com/longhorn/longhorn-instance-manager
-g remote add shuo-wu git@github.com:shuo-wu/longhorn-instance-manager.git
-
 g clone https://github.com/longhorn/longhorn-share-manager.git ~/go/src/github.com/longhorn/longhorn-share-manager
 cd ~/go/src/github.com/longhorn/longhorn-share-manager
 g remote add shuo-wu git@github.com:shuo-wu/longhorn-share-manager.git
