@@ -1,10 +1,18 @@
-# Config VM Fusion SSH
-Window - Virtual Machine Library - right click your machine - connect to SSH - set username and password, then remember the IP address - Save public key of your client into `~/.ssh/authorized_keys` of your VM.
+# Generate and Config SSH
+## Generate the SSH Key
+```
+ssh-keygen
+```
+## Remote connection
+Save the public key of your local machine into `~/.ssh/authorized_keys`
 
 Now you can connect your VM via this command:
 ```
 ssh <username>@<IP>
 ```
+
+# Config VM Fusion SSH
+Window - Virtual Machine Library - right click your machine - connect to SSH - set username and password, then remember the IP address 
 
 # Add user
 ```
@@ -78,7 +86,7 @@ sudo rm -rf /var/run/docker.sock
 # Install python
 ```
 sudo apt install python3-pip -y
-sudo apt install python3.7 -y
+sudo apt install python3 -y
 ```
 
 # Install kubectl
@@ -129,7 +137,6 @@ alias g="git"
 alias k="kubectl"
 alias kl="kubectl -n=longhorn-system"
 alias kt="kubetail"
-alias ktl="kubetail -n longhorn-system"
 alias qi="qemu-img"
 ```
 
