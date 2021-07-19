@@ -200,7 +200,61 @@ Add the following lines into the config files
 ```
 echo "https:{<username>}:{<password>}@github.com" > ~/.git-credentials
 ```
-## Add ssh key in your online github Settings.
+## Add ssh key in your online GitHub Settings.
+
+# Add Repos
+```
+mkdir -p ~/go/src/github.com/longhorn
+mkdir -p ~/go/src/github.com/rancher
+
+g clone https://github.com/longhorn/longhorn-manager.git ~/go/src/github.com/longhorn/longhorn-manager
+cd ~/go/src/github.com/longhorn/longhorn-manager
+g remote add shuo-wu git@github.com:shuo-wu/longhorn-manager.git
+
+g clone https://github.com/longhorn/longhorn-engine.git ~/go/src/github.com/longhorn/longhorn-engine
+cd ~/go/src/github.com/longhorn/longhorn-engine
+g remote add shuo-wu git@github.com:shuo-wu/longhorn-engine.git
+
+g clone https://github.com/longhorn/longhorn-instance-manager.git ~/go/src/github.com/longhorn/longhorn-instance-manager
+cd ~/go/src/github.com/longhorn/longhorn-instance-manager
+g remote add shuo-wu git@github.com:shuo-wu/longhorn-instance-manager.git
+
+g clone https://github.com/longhorn/longhorn-tests.git ~/go/src/github.com/longhorn/longhorn-tests
+cd ~/go/src/github.com/longhorn/longhorn-tests
+g remote add shuo-wu git@github.com:shuo-wu/longhorn-tests.git
+
+g clone https://github.com/longhorn/longhorn-instance-manager.git ~/go/src/github.com/longhorn/longhorn-instance-manager
+cd ~/go/src/github.com/longhorn/longhorn-instance-manager
+g remote add shuo-wu git@github.com:shuo-wu/longhorn-instance-manager.git
+
+g clone https://github.com/longhorn/longhorn-share-manager.git ~/go/src/github.com/longhorn/longhorn-share-manager
+cd ~/go/src/github.com/longhorn/longhorn-share-manager
+g remote add shuo-wu git@github.com:shuo-wu/longhorn-share-manager.git
+
+g clone https://github.com/longhorn/backing-image-manager.git ~/go/src/github.com/longhorn/backing-image-manager
+cd ~/go/src/github.com/longhorn/backing-image-manager
+g remote add shuo-wu git@github.com:shuo-wu/backing-image-manager.git
+
+g clone https://github.com/longhorn/backupstore.git ~/go/src/github.com/longhorn/backupstore
+cd ~/go/src/github.com/longhorn/backupstore
+g remote add shuo-wu git@github.com:shuo-wu/backupstore.git
+
+g clone https://github.com/longhorn/charts.git ~/go/src/github.com/longhorn/charts
+cd ~/go/src/github.com/longhorn/charts
+g remote add shuo-wu git@github.com:shuo-wu/longhorn-charts.git
+
+g clone https://github.com/longhorn/go-iscsi-helper.git ~/go/src/github.com/longhorn/go-iscsi-helper
+cd ~/go/src/github.com/longhorn/go-iscsi-helper
+g remote add shuo-wu git@github.com:shuo-wu/go-iscsi-helper.git
+
+g clone https://github.com/longhorn/sparse-tools.git ~/go/src/github.com/longhorn/sparse-tools
+cd ~/go/src/github.com/longhorn/sparse-tools
+g remote add shuo-wu git@github.com:shuo-wu/sparse-tools.git
+
+g clone https://github.com/rancher/charts.git ~/go/src/github.com/rancher/charts
+cd ~/go/src/github.com/rancher/charts
+g remote add shuo-wu git@github.com:shuo-wu/charts.git
+```
 
 # GRPC
 ```
