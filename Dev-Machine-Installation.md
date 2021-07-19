@@ -282,3 +282,9 @@ git clone https://github.com/kubernetes/code-generator.git
 cd code-generator
 git checkout v.0.16.15
 ```
+
+# Run Rancher v2.5
+```
+sudo docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher
+
+```
