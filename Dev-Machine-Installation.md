@@ -11,7 +11,7 @@ Now you can connect your VM via this command:
 ssh <username>@<IP>
 ```
 
-# Config VM Fusion SSH
+## Config VM Fusion SSH
 Window - Virtual Machine Library - right click your machine - connect to SSH - set username and password, then remember the IP address 
 
 # Add user
