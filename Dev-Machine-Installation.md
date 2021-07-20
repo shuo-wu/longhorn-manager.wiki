@@ -207,6 +207,10 @@ echo "https:{<username>}:{<password>}@github.com" > ~/.git-credentials
 mkdir -p ~/go/src/github.com/longhorn
 mkdir -p ~/go/src/github.com/rancher
 
+g clone https://github.com/longhorn/longhorn.git ~/go/src/github.com/longhorn/longhorn
+cd ~/go/src/github.com/longhorn/longhorn
+g remote add shuo-wu git@github.com:shuo-wu/longhorn.git
+
 g clone https://github.com/longhorn/longhorn-manager.git ~/go/src/github.com/longhorn/longhorn-manager
 cd ~/go/src/github.com/longhorn/longhorn-manager
 g remote add shuo-wu git@github.com:shuo-wu/longhorn-manager.git
