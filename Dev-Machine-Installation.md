@@ -178,12 +178,20 @@ Add the following lines into the config files
 [credential]
     helper = store
 [user]
-    name = <Your Name>
-    email = <Your Email>
+    name = Shuo Wu
+    email = shuo.wu@suse.com
+[color]
+    diff = auto
+    status = auto
+    branch = auto
+    interactive = auto
+[help]
+    format = html
 [alias]
     br = branch
-    ca = commit -a
+    ca = commit --amend
     ci = commit
+    cp = cherry-pick
     co = checkout
     st = status
     oln = log --pretty=oneline --since='2 days ago' --color --graph --abbrev-commit
@@ -195,6 +203,30 @@ Add the following lines into the config files
     rmd = !git ls-files -d  -z | xargs -0 git rm
     df = diff
     lb = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n''         %C(white)%s%C(reset) %C(dim white)- %an%C(reset)' --all
+    ri = rebase -i
+    rc = rebase --continue
+[log]
+    date = local
+[core]
+    excludesfile = ~/.gitignore_global
+    whitespace = cr-at-eol
+    quotepath = false
+    attributesfile = ~/.gitattributes
+[gui]
+    encoding = utf-8
+[push]
+    default = current
+[grep]
+    lineNumber = true
+[diff "exif"]
+    textconv = exiftool
+[diff "plist"]
+    textconv = plutil -convert xml1 -o -
+#[http]
+#    proxy = socks5://127.0.0.1:1090
+#[https]
+#    proxy = socks5://127.0.0.1:1090
+
 ```
 ## Set login info 
 ```
