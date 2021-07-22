@@ -83,10 +83,13 @@ sudo groupdel docker
 sudo rm -rf /var/run/docker.sock
 ```
 
-# Install python
+# Install python3.6
 ```
-sudo apt install python3-pip -y
-sudo apt install python3 -y
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install python3.6
+
+curl https://bootstrap.pypa.io/get-pip.py | sudo -H python3.6
 ```
 
 # Install kubectl
