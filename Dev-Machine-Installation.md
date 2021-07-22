@@ -292,27 +292,32 @@ g remote add shuo-wu git@github.com:shuo-wu/charts.git
 ```
 
 # GRPC
+## protoc
 ```
-go get -u -v google.golang.org/grpc
-
-mkdir protoc-3.9.0
-cd protoc-3.9.0
-wget https://github.com/protocolbuffers/protobuf/releases/download/v3.9.0/protoc-3.9.0-linux-x86_64.zip
-unzip protoc*.zip
-sudo mv bin/protoc /usr/local/bin/
-cd ..
-rm -rf protoc-3.9.0
-
-go get -u github.com/golang/protobuf/protoc-gen-go
-
-pip3 install grpcio-tools
-
-wget --no-check-certificate -c https://github.com/bufbuild/buf/releases/download/v0.35.1/buf-Linux-x86_64 -O buf
-chmod +x buf
-sudo mv buf /usr/local/bin/
+wget https://github.com/protocolbuffers/protobuf/releases/download/v3.7.1/protoc-3.7.1-linux-x86_64.zip -O protoc.zip
+unzip protoc.zip ./protoc
+cp ./protoc/bin/protoc /usr/local/bin/
+rm -r ./protoc protoc.zip
 ```
 
-# Go client generator
+## Python code generator
+```
+pip3 install grpcio==1.22.0 grpcio_tools==1.22.0
+```
+
+## Go code generator
+```
+cd /go/src/github.com/
+mkdir golang/
+cd golang
+git clone https://github.com/golang/protobuf.git
+cd protobuf
+git checkout v1.3.2
+cd protoc-gen-go
+go build
+sudo cp protoc-gen-go /usr/local/bin
+```
+
 ```
 go get -u k8s.io/code-generator/...@kubernetes-v.0.16.15
 mkdir -p ~/go/src/k8s.io/
