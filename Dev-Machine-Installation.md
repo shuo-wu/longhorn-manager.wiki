@@ -307,15 +307,14 @@ pip3 install grpcio==1.22.0 grpcio_tools==1.22.0
 
 ## Go code generator
 ```
-cd /go/src/github.com/
-mkdir golang/
-cd golang
-git clone https://github.com/golang/protobuf.git
-cd protobuf
+mkdir -p ~/go/src/github.com/golang/
+git clone https://github.com/golang/protobuf.git ~/go/src/github.com/golang/protobuf
+cd ~/go/src/github.com/golang/protobuf
 git checkout v1.3.2
 cd protoc-gen-go
 go build
 sudo cp protoc-gen-go /usr/local/bin
+cd ~
 ```
 
 # Run Rancher v2.5
