@@ -27,7 +27,7 @@ VM Fusion - Preference - General - confirm before closing
 Then try to close you VM - Run in background
 
 # Install common tools
-sudo apt-get install software-properties-common
+sudo apt-get install software-properties-common -y
 
 # Install vim 
 ```
@@ -37,7 +37,7 @@ sudo apt install vim -y
 ```
 ## Set vim clipboard
 ```
-sudo apt-get install vim-gtk
+sudo apt-get install vim-gtk -y
 vim ~/.vimrc
 ```
 Add one line `set clipboard=unnamed`
@@ -295,8 +295,8 @@ g remote add shuo-wu git@github.com:shuo-wu/charts.git
 ## protoc
 ```
 wget https://github.com/protocolbuffers/protobuf/releases/download/v3.7.1/protoc-3.7.1-linux-x86_64.zip -O protoc.zip
-unzip protoc.zip ./protoc
-cp ./protoc/bin/protoc /usr/local/bin/
+unzip protoc.zip -d ./protoc
+sudo cp ./protoc/bin/protoc /usr/local/bin/
 rm -r ./protoc protoc.zip
 ```
 
