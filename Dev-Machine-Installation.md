@@ -51,7 +51,7 @@ sudo usermod -aG docker <your_vm_username>
 sudo reboot	
 ```
 
-## In OpenSUSE
+## Install and setup in OpenSUSE
 ```
 sudo zypper update
 sudo zypper install docker-compose -y
@@ -59,7 +59,7 @@ sudo systemctl enable docker
 sudo systemctl start docker
 ```
 
-3. Login
+## Login
 ```
 docker login --username=<your_docker_username> --password=<your_password>
 ```
