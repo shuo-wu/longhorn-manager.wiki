@@ -43,14 +43,20 @@ vim ~/.vimrc
 Add one line `set clipboard=unnamed`
 
 # Docker
-## Install and setup
-1. Install
-https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository
-
+## Install and setup in Ubuntu
+1. Install https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository
 2. Add your user to the "docker" group then reboot	
 ```	
 sudo usermod -aG docker <your_vm_username>	
 sudo reboot	
+```
+
+## In OpenSUSE
+```
+sudo zypper update
+sudo zypper install docker-compose -y
+sudo systemctl enable docker
+sudo systemctl start docker
 ```
 
 3. Login
@@ -63,7 +69,7 @@ Take a try with following cmd:
 docker ps
 ```
 
-## Uninstall and cleanup
+## Uninstall and cleanup in Ubuntu
 Step 1
 ```
 dpkg -l | grep -i docker
