@@ -22,25 +22,34 @@ usermod -aG sudo <user name>
 su - <user name>
 ```
 
-# Run VM Fusion in background
-VM Fusion - Preference - General - confirm before closing
-Then try to close you VM - Run in background
+# Set proxy
+## Set proxy for apt
+```
+sudo echo "Acquire {
+  HTTP::proxy "http://127.0.0.1:7890";
+  HTTPS::proxy "http://127.0.0.1:7890";
+}
+" > /etc/apt/apt.conf.d/proxy.conf
+```
+## Set proxy for curl
+```
+curl --proxy $HTTP_PROXY
+```
 
 # Install common tools
 sudo apt-get install software-properties-common -y
 
 # Install vim 
 ```
-sudo add-apt-repository ppa:jonathonf/vim
+# sudo add-apt-repository ppa:jonathonf/vim
 sudo apt update
 sudo apt install vim -y
 ```
 ## Set vim clipboard
 ```
 sudo apt-get install vim-gtk -y
-vim ~/.vimrc
+echo "set clipboard=unnamed" > ~/.vimrc
 ```
-Add one line `set clipboard=unnamed`
 
 # Docker
 ## Install and setup in Ubuntu
@@ -64,7 +73,7 @@ sudo systemctl start docker
 docker login --username=<your_docker_username> --password=<your_password>
 ```
 
-Take a try with following cmd:
+Take a try with the following cmd:
 ```
 docker ps
 ```
@@ -100,8 +109,9 @@ curl https://bootstrap.pypa.io/get-pip.py | sudo -H python3.6
 
 # Install kubectl
 ```
-sudo apt-get update && sudo apt-get install -y apt-transport-https
-curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
+sudo apt-get update
+sudo apt-get install -y apt-transport-https ca-certificates curl
+sudo curl -fsSLo /usr/share/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
 echo "deb https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee -a /etc/apt/sources.list.d/kubernetes.list
 sudo apt-get update
 sudo apt-get install -y kubectl
