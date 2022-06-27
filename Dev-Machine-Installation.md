@@ -152,7 +152,7 @@ curl -sSL git.io/jovial | sudo bash -s $USER~~
 ## ENV
 ```
 export GOPATH=$HOME/go
-export PATH=$PATH:$GOPATH/bin
+export PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
 export LONGHORNTEST=$GOPATH/src/github.com/longhorn/longhorn-tests/manager/integration/tests:$GOPATH/src/github.com/longhorn/longhorn-engine/integration
 export PYTHONPATH=$LONGHORNTEST:$PYTHONPATH
 
@@ -175,7 +175,10 @@ alias qi="qemu-img"
 ```
 
 # Install Go
-Install the latest version of go
+### Install go from Web
+https://go.dev/doc/install
+
+### Install go via pkg manager tools
 ```
 sudo add-apt-repository ppa:longsleep/golang-backports
 sudo apt-get update
