@@ -308,6 +308,14 @@ g remote add shuo-wu git@github.com:shuo-wu/sparse-tools.git
 g clone https://github.com/rancher/charts.git ~/go/src/github.com/rancher/charts
 cd ~/go/src/github.com/rancher/charts
 g remote add shuo-wu git@github.com:shuo-wu/charts.git
+
+g clone https://github.com/rancher/tgt.git ~/go/src/github.com/rancher/tgt
+cd ~/go/src/github.com/rancher/tgt
+g remote add shuo-wu git@github.com:shuo-wu/tgt.git
+
+g clone https://github.com/rancher/liblonghorn.git ~/go/src/github.com/rancher/liblonghorn
+cd ~/go/src/github.com/rancher/liblonghorn
+g remote add shuo-wu git@github.com:shuo-wu/liblonghorn.git
 ```
 
 # GRPC
