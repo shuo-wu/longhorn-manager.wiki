@@ -11,6 +11,27 @@ Now you can connect your VM via this command:
 ssh <username>@<IP>
 ```
 
+## Authentication Error
+When encountering the below error message:
+```
+sudo tail -f /var/log/auth.log|grep 'sshd'
+
+......
+userauth_pubkey: key type ssh-rsa not in PubkeyAcceptedAlgorithms [preauth]
+......
+```
+
+
+Add this line in `/etc/ssh/sshd_config`.
+```
+PubkeyAcceptedAlgorithms=+ssh-rsa
+```
+
+And then restart sshd service.
+```
+sudo systemctl restart sshd
+```
+
 ## Config VM Fusion SSH
 Window - Virtual Machine Library - right click your machine - connect to SSH - set username and password, then remember the IP address 
 
