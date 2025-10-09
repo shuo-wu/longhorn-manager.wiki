@@ -321,6 +321,30 @@ g clone https://github.com/longhorn/backupstore.git ~/go/src/github.com/longhorn
 cd ~/go/src/github.com/longhorn/backupstore
 g remote add shuo-wu git@github.com:shuo-wu/backupstore.git
 
+g clone https://github.com/longhorn/go-common-libs.git ~/go/src/github.com/longhorn/go-common-libs
+cd ~/go/src/github.com/longhorn/go-common-libs
+g remote add shuo-wu git@github.com:shuo-wu/go-common-libs.git
+
+g clone https://github.com/longhorn/dep-versions.git ~/go/src/github.com/longhorn/dep-versions
+cd ~/go/src/github.com/longhorn/dep-versions
+g remote add shuo-wu git@github.com:shuo-wu/dep-versions.git
+
+g clone https://github.com/longhorn/cli.git ~/go/src/github.com/longhorn/cli
+cd ~/go/src/github.com/longhorn/cli
+g remote add shuo-wu git@github.com:shuo-wu/cli.git
+
+g clone https://github.com/longhorn/types.git ~/go/src/github.com/longhorn/types
+cd ~/go/src/github.com/longhorn/types
+g remote add shuo-wu git@github.com:shuo-wu/types.git
+
+g clone https://github.com/longhorn/spdk.git ~/go/src/github.com/longhorn/spdk
+cd ~/go/src/github.com/longhorn/spdk
+g remote add shuo-wu git@github.com:shuo-wu/spdk.git
+
+g clone https://github.com/longhorn/website.git ~/go/src/github.com/longhorn/website
+cd ~/go/src/github.com/longhorn/website
+g remote add shuo-wu git@github.com:shuo-wu/website.git
+
 g clone https://github.com/longhorn/charts.git ~/go/src/github.com/longhorn/charts
 cd ~/go/src/github.com/longhorn/charts
 g remote add shuo-wu git@github.com:shuo-wu/longhorn-charts.git
