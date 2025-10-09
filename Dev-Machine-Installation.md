@@ -307,8 +307,6 @@ export PATH=usr/local/bin:/usr/local/go/bin:$GOPATH/bin:/opt/homebrew/bin:${KREW
 export LONGHORNTEST=$GOPATH/src/github.com/longhorn/longhorn-tests/manager/integration/tests:$GOPATH/src/github.com/longhorn/longhorn-engine/integration
 export PYTHONPATH=$LONGHORNTEST:$PYTHONPATH
 
-export AWS_PROFILE=AWSPowerUserAccess-084529495500
-
 export REPO=shuowu
 
 # You may need to manually set your language environment
