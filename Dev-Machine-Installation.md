@@ -198,6 +198,151 @@ alias kt="kubetail"
 alias qi="qemu-img"
 ```
 
+## The final zshrc
+```
+# If you come from bash you might have to change your $PATH.
+# export PATH=$HOME/bin:/usr/local/bin:$PATH
+
+# Path to your oh-my-zsh installation.
+export ZSH="$HOME/.oh-my-zsh"
+
+# Set name of the theme to load --- if set to "random", it will
+# load a random theme each time oh-my-zsh is loaded, in which case,
+# to know which specific one was loaded, run: echo $RANDOM_THEME
+# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
+ZSH_THEME="ys"
+
+# Set list of themes to pick from when loading at random
+# Setting this variable when ZSH_THEME=random will cause zsh to load
+# a theme from this variable instead of looking in $ZSH/themes/
+# If set to an empty array, this variable will have no effect.
+# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
+
+# Uncomment the following line to use case-sensitive completion.
+# CASE_SENSITIVE="true"
+
+# Uncomment the following line to use hyphen-insensitive completion.
+# Case-sensitive completion must be off. _ and - will be interchangeable.
+# HYPHEN_INSENSITIVE="true"
+
+# Uncomment one of the following lines to change the auto-update behavior
+# zstyle ':omz:update' mode disabled  # disable automatic updates
+# zstyle ':omz:update' mode auto      # update automatically without asking
+# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
+
+# Uncomment the following line to change how often to auto-update (in days).
+# zstyle ':omz:update' frequency 13
+
+# Uncomment the following line if pasting URLs and other text is messed up.
+# DISABLE_MAGIC_FUNCTIONS="true"
+
+# Uncomment the following line to disable colors in ls.
+# DISABLE_LS_COLORS="true"
+
+# Uncomment the following line to disable auto-setting terminal title.
+# DISABLE_AUTO_TITLE="true"
+
+# Uncomment the following line to enable command auto-correction.
+# ENABLE_CORRECTION="true"
+
+# Uncomment the following line to display red dots whilst waiting for completion.
+# You can also set it to another string to have that shown instead of the default red dots.
+# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
+# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
+# COMPLETION_WAITING_DOTS="true"
+
+# Uncomment the following line if you want to disable marking untracked files
+# under VCS as dirty. This makes repository status check for large repositories
+# much, much faster.
+# DISABLE_UNTRACKED_FILES_DIRTY="true"
+
+# Uncomment the following line if you want to change the command execution time
+# stamp shown in the history command output.
+# You can set one of the optional three formats:
+# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
+# or set a custom format using the strftime function format specifications,
+# see 'man strftime' for details.
+# HIST_STAMPS="mm/dd/yyyy"
+
+# Would you like to use another custom folder than $ZSH/custom?
+# ZSH_CUSTOM=/path/to/new-custom-folder
+
+# Which plugins would you like to load?
+# Standard plugins can be found in $ZSH/plugins/
+# Custom plugins may be added to $ZSH_CUSTOM/plugins/
+# Example format: plugins=(rails git textmate ruby lighthouse)
+# Add wisely, as too many plugins slow down shell startup.
+plugins=(git bgnotify urltools zsh-autosuggestions zsh-completions zsh-syntax-highlighting z.lua kubetail)
+
+source $ZSH/oh-my-zsh.sh
+
+# User configuration
+
+# export MANPATH="/usr/local/man:$MANPATH"
+# export HOSTIP=$(ip route | grep default | awk '{print $3}')
+export HOSTIP="127.0.0.1"
+# export HTTPS_PROXY="http://${HOSTIP}:7890"
+# export HTTP_PROXY="http://${HOSTIP}:7890"
+# export http_proxy=$HTTP_PROXY
+# export https_proxy=$HTTPS_PROXY
+# git config --global http.proxy "http://${HOSTIP}:7890"
+# git config --global https.proxy "https://${HOSTIP}:7890"
+
+# echo "Host github.com
+#         User shuo.wu.career@gmail.com
+#         Hostname ssh.github.com
+#         PreferredAuthentications publickey
+#         IdentityFile ~/.ssh/id_rsa
+#         Port 443
+#         ProxyCommand nc -x ${HOSTIP}:7890 %h %p" | tee ~/.ssh/config > /dev/null 2>&1
+
+#echo "Acquire {
+#  HTTP::proxy \"http://${HOSTIP}:7890\";
+#  HTTPS::proxy \"https://${HOSTIP}:7890\";
+#}" | sudo tee /etc/apt/apt.conf.d/proxy.conf > /dev/null 2>&1
+#echo "proxy=http://${HOSTIP}:7890" | tee ~/.curlrc > /dev/null 2>&1
+
+export GOPATH=$HOME/go
+export PATH=usr/local/bin:/usr/local/go/bin:$GOPATH/bin:/opt/homebrew/bin:${KREW_ROOT:-$HOME/.krew}/bin:$PATH
+export LONGHORNTEST=$GOPATH/src/github.com/longhorn/longhorn-tests/manager/integration/tests:$GOPATH/src/github.com/longhorn/longhorn-engine/integration
+export PYTHONPATH=$LONGHORNTEST:$PYTHONPATH
+
+export AWS_PROFILE=AWSPowerUserAccess-084529495500
+
+export REPO=shuowu
+
+# You may need to manually set your language environment
+# export LANG=en_US.UTF-8
+
+# Preferred editor for local and remote sessions
+# if [[ -n $SSH_CONNECTION ]]; then
+#   export EDITOR='vim'
+# else
+#   export EDITOR='mvim'
+# fi
+
+# Compilation flags
+# export ARCHFLAGS="-arch x86_64"
+
+# Set personal aliases, overriding those provided by oh-my-zsh libs,
+# plugins, and themes. Aliases can be placed here, though oh-my-zsh
+# users are encouraged to define aliases within the ZSH_CUSTOM folder.
+# For a full list of active aliases, run `alias`.
+#
+# Example aliases
+alias zshconfig="mate ~/.zshrc"
+alias ohmyzsh="mate ~/.oh-my-zsh"
+alias g="git"
+alias k="kubectl"
+alias kl="kubectl -n=longhorn-system"
+alias hl="helm -n longhorn-system"
+alias kt="kubetail"
+alias qi="qemu-img"
+alias sshp="ssh -o ProxyCommand='nc -x ${HOSTIP}:7890 %h %p'"
+alias kns="kubectl node-shell"
+#alias curl="curl -x \"http://${HOSTIP}:7890\""
+```
+
 # Install Go
 ### Install go from Web
 https://go.dev/doc/install
@@ -375,29 +520,9 @@ g remote add shuo-wu git@github.com:shuo-wu/liblonghorn.git
 ```
 
 # GRPC
-## protoc
+Run the script in `~/go/src/github.com/longhorn/types`
 ```
-wget https://github.com/protocolbuffers/protobuf/releases/download/v3.7.1/protoc-3.7.1-linux-x86_64.zip -O protoc.zip
-unzip protoc.zip -d ./protoc
-sudo cp ./protoc/bin/protoc /usr/local/bin/
-rm -r ./protoc protoc.zip
-```
-
-## Python code generator
-```
-pip3 install grpcio==1.22.0 grpcio_tools==1.22.0
-```
-
-## Go code generator
-```
-mkdir -p ~/go/src/github.com/golang/
-git clone https://github.com/golang/protobuf.git ~/go/src/github.com/golang/protobuf
-cd ~/go/src/github.com/golang/protobuf
-git checkout v1.3.2
-cd protoc-gen-go
-go build
-sudo cp protoc-gen-go /usr/local/bin
-cd ~
+make generate_grpc
 ```
 
 # Run Rancher v2.5
