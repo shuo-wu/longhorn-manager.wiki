@@ -119,21 +119,24 @@ sudo groupdel docker
 sudo rm -rf /var/run/docker.sock
 ```
 
-# Install python3.6
+# Install python3
 ```
-sudo add-apt-repository ppa:deadsnakes/ppa
 sudo apt update
-sudo apt install python3.6
+sudo apt install python3
 
-curl https://bootstrap.pypa.io/get-pip.py | sudo -H python3.6
 ```
 
 # Install kubectl
 ```
 sudo apt-get update
-sudo apt-get install -y apt-transport-https ca-certificates curl
-sudo curl -fsSLo /usr/share/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
-echo "deb [signed-by=/usr/share/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+sudo apt-get install -y apt-transport-https ca-certificates curl gnupg
+
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+sudo chmod 644 /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+sudo chmod 644 /etc/apt/sources.list.d/kubernetes.list
+
 sudo apt-get update
 sudo apt-get install -y kubectl
 ```
@@ -146,7 +149,7 @@ sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.
 
 ```
 ## zsh plugins
-#### Install following plugins
+#### Install the following plugins
 ```
 sudo apt install lua5.3
 
@@ -298,6 +301,10 @@ g clone https://github.com/longhorn/longhorn-instance-manager.git ~/go/src/githu
 cd ~/go/src/github.com/longhorn/longhorn-instance-manager
 g remote add shuo-wu git@github.com:shuo-wu/longhorn-instance-manager.git
 
+g clone https://github.com/longhorn/longhorn-spdk-engine.git ~/go/src/github.com/longhorn/longhorn-spdk-engine
+cd ~/go/src/github.com/longhorn/longhorn-spdk-engine
+g remote add shuo-wu git@github.com:shuo-wu/longhorn-spdk-engine.git
+
 g clone https://github.com/longhorn/longhorn-tests.git ~/go/src/github.com/longhorn/longhorn-tests
 cd ~/go/src/github.com/longhorn/longhorn-tests
 g remote add shuo-wu git@github.com:shuo-wu/longhorn-tests.git
@@ -317,6 +324,10 @@ g remote add shuo-wu git@github.com:shuo-wu/backupstore.git
 g clone https://github.com/longhorn/charts.git ~/go/src/github.com/longhorn/charts
 cd ~/go/src/github.com/longhorn/charts
 g remote add shuo-wu git@github.com:shuo-wu/longhorn-charts.git
+
+g clone https://github.com/longhorn/go-spdk-helper.git ~/go/src/github.com/longhorn/go-spdk-helper
+cd ~/go/src/github.com/longhorn/go-spdk-helper
+g remote add shuo-wu git@github.com:shuo-wu/go-spdk-helper.git
 
 g clone https://github.com/longhorn/go-iscsi-helper.git ~/go/src/github.com/longhorn/go-iscsi-helper
 cd ~/go/src/github.com/longhorn/go-iscsi-helper
